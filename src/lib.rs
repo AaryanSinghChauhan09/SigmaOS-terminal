@@ -1,7 +1,7 @@
 //! SigmaOS-terminal - SigmaOS Component
 //!
 //! Critical system infrastructure component for SigmaOS,
-//! inspired by Arch Linux and Debian architecture.
+//! SigmaOS-native component
 
 pub use anyhow::Result;
 use log::{info, error};
