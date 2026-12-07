@@ -69,7 +69,9 @@ pub struct Renderer {
 }
 
 impl Renderer {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Render one frame given the current cell grid.
     pub fn render(&mut self, _grid: &CellGrid) -> Result<()> {

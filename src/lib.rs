@@ -4,7 +4,7 @@
 //! SigmaOS-native component
 
 pub use anyhow::Result;
-use log::{info, error};
+use log::{error, info};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -81,16 +81,20 @@ impl Component for Terminal {
     fn initialize(&mut self) -> Result<()> {
         info!("Initializing SigmaOS-terminal");
         self.status = ComponentStatus::Initializing;
-        
+
         // Initialize logging
         if self.config.debug {
-            let _ = env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("debug"))
-                .try_init();
+            let _ = env_logger::Builder::from_env(
+                env_logger::Env::default().default_filter_or("debug"),
+            )
+            .try_init();
         } else {
-            let _ = env_logger::Builder::from_env(env_logger::Env::default().default_filter_or(&self.config.log_level))
-                .try_init();
+            let _ = env_logger::Builder::from_env(
+                env_logger::Env::default().default_filter_or(&self.config.log_level),
+            )
+            .try_init();
         }
-        
+
         info!("Component configuration: {:?}", self.config);
         self.status = ComponentStatus::Stopped;
         Ok(())
@@ -155,7 +159,11 @@ pub struct Color {
 }
 
 impl Color {
-    pub const WHITE: Color = Color { r: 255, g: 255, b: 255 };
+    pub const WHITE: Color = Color {
+        r: 255,
+        g: 255,
+        b: 255,
+    };
     pub const BLACK: Color = Color { r: 0, g: 0, b: 0 };
 }
 

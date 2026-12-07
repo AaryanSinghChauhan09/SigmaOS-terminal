@@ -1,5 +1,5 @@
 use anyhow::Result;
-use sigmaos_component::{Config, Component, ComponentStatus, terminal};
+use sigmaos_component::{terminal, Component, ComponentStatus, Config};
 
 #[cfg(test)]
 mod tests {
@@ -9,7 +9,7 @@ mod tests {
     fn test_terminal_lifecycle_aaa() -> Result<()> {
         let config = Config::default();
         let mut term = terminal::new(config);
-        
+
         assert_eq!(term.status(), ComponentStatus::Stopped);
         term.initialize()?;
         term.start()?;
