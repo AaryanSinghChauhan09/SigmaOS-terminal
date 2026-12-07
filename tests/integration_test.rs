@@ -1,5 +1,5 @@
 use anyhow::Result;
-use sigmaos_component::{terminal, Component, ComponentStatus, Config};
+use sigmaos_terminal::{terminal, Component, ComponentStatus, Config};
 
 #[cfg(test)]
 mod tests {
