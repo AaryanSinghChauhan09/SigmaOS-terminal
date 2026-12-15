@@ -1,8 +1,20 @@
+[component]
 name = "SigmaOS-terminal"
-schema_version = 1
-responsibility = "Terminal component infrastructure, PTY lifecycle, and session management"
-integration_repository = "https://github.com/AaryanSinghChauhan09/SigmaOS"
-canonical_branch = "main"
+tier = 3
 stability = "beta"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "Terminal component infrastructure, PTY lifecycle, and session management"
+upstream = []
+schema_version = 1
+canonical_branch = "main"
+integration_repository = "https://github.com/AaryanSinghChauhan09/SigmaOS"
+
+[contract]
+provides = ["term"]
+depends_on = ["SigmaOS-system"]
+
+[maturity]
 status = "Implemented"
-license = "MIT OR Apache-2.0"
+test_evidence = "Compiles and passes AAA unit tests"
+next_milestone = "Hardware and runtime integration"
