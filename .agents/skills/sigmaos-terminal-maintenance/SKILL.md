@@ -1,6 +1,6 @@
 ---
 name: sigmaos-terminal-maintenance
-description: Maintain SigmaOS-terminal (system): Terminal component infrastructure, PTY lifecycle, and session management
+description: "Maintain SigmaOS-terminal (system): Terminal component infrastructure, PTY lifecycle, and session management"
 ---
 
 # SigmaOS-terminal Maintenance & Parity Skill
