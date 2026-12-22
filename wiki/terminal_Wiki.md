@@ -4,7 +4,7 @@ Terminal component infrastructure, PTY lifecycle, and session management
 
 ## Component contract
 
-- **Provides:** term
+- **Provides:** `term`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
