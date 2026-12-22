@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Terminal component for SigmaOS
+- **Description:** Terminal component infrastructure, PTY lifecycle, and session management
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-terminal` · Version `0.1.0` · Kind `term` · Category `Developer Tools`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
