@@ -19,27 +19,25 @@ jobs:
           import tomllib
           from pathlib import Path
 
-          required = {
-              "name",
-              "schema_version",
-              "responsibility",
-              "integration_repository",
-              "canonical_branch",
-              "status",
-              "license",
-          }
-          contract = tomllib.loads(Path("COMPONENT.toml").read_text())
-          missing = sorted(required - contract.keys())
+          metadata = tomllib.loads(Path("COMPONENT.toml").read_text())
+          component = metadata.get("component")
+          if not isinstance(component, dict):
+              raise SystemExit("COMPONENT.toml must declare a [component] section")
+          required = {"name", "tier", "stability", "language", "description"}
+          missing = sorted(required - component.keys())
           if missing:
-              raise SystemExit(f"COMPONENT.toml is missing: {', '.join(missing)}")
-          if contract["name"] != "SigmaOS-terminal":
+              raise SystemExit(f"[component] is missing: {', '.join(missing)}")
+          for section in ("contract", "maturity"):
+              if section not in metadata:
+                  raise SystemExit(f"COMPONENT.toml is missing [{section}]")
+          if component["name"] != "SigmaOS-terminal":
               raise SystemExit("component name does not match repository")
-          if contract["canonical_branch"] != "main":
+          if component.get("canonical_branch") != "main":
               raise SystemExit("canonical_branch must be main")
-          if contract["status"] not in {"scaffold", "prototype", "implemented", "verified", "released"}:
-              raise SystemExit(f"unsupported status: {contract['status']}")
+          if metadata["maturity"].get("status") not in {"scaffold", "prototype", "implemented", "verified", "released"}:
+              raise SystemExit(f"unsupported status: {metadata['maturity'].get('status')}")
           if not Path("README.md").is_file() or not Path("README.md").read_text().strip():
               raise SystemExit("a non-empty README.md is required")
-          print(f"validated {contract['name']} ({contract['status']})")
+          print(f"validated {component['name']} ({metadata['maturity'].get('status')})")
           PY
 
