@@ -34,7 +34,8 @@ jobs:
               raise SystemExit("component name does not match repository")
           if component.get("canonical_branch") != "main":
               raise SystemExit("canonical_branch must be main")
-          if metadata["maturity"].get("status") not in {"scaffold", "prototype", "implemented", "verified", "released"}:
+          maturity_status = str(metadata["maturity"].get("status", "")).lower()
+          if maturity_status not in {"scaffold", "prototype", "implemented", "verified", "released"}:
               raise SystemExit(f"unsupported status: {metadata['maturity'].get('status')}")
           if not Path("README.md").is_file() or not Path("README.md").read_text().strip():
               raise SystemExit("a non-empty README.md is required")
